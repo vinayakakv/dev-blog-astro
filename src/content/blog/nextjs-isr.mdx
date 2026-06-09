@@ -225,7 +225,7 @@ export default async function handler(
 
 While testing this code, I spent around half an hour debugging the ISR not
 triggering. It was due to missing `await Promise.all()` around
-`res.unstable_revalidate()` calls :sweat_smile:.
+`res.unstable_revalidate()` calls 😅.
 
 ## Caveats and Possible Improvements
 

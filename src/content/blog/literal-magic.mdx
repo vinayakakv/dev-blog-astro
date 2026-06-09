@@ -20,7 +20,7 @@ tldr: |
   - Adding type annotations required a similar kind of computation, except that
   it was on types. I wondered if we can reduce the double computation, anyway it
   is not possible since the type computations exist only during compile time
-  :sweat_smile:
+  😅
 
 categories:
   - slug: typescript
@@ -40,7 +40,7 @@ manual, we had to retain the type information.
 
 While it is easy to convert a string to `snake_case`, retaining the type
 information is the key here. Let's start with a simple, recursive (you will
-know in a short while why we are doing recursion :smile:) function to convert a
+know in a short while why we are doing recursion 😄) function to convert a
 string from `camelCase` to `snake_case`.
 
 ```typescript
@@ -191,7 +191,7 @@ const snakifyObject = <T extends object>(obj: T) => _snakify(obj) as Snakify<T>
 ```
 
 Now, the return types of the `snakified` object in the above example are
-inferred correctly as :tada:
+inferred correctly as 🎉
 
 ```typescript
 type Result = typeof snakified
@@ -281,7 +281,7 @@ which fixes the issue.
 ## Conclusion and Thoughts
 
 I never thought that TypeScript's string literal types and pattern matching are
-useful in real-world scenarios until I came across this use-case :sweat_smile:.
+useful in real-world scenarios until I came across this use-case 😅.
 They are undoubtedly powerful type tools in the TypeScript programmer's
 arsenal. In a similar spirit to this use case, we can write utilities and
 associated types to convert strings across various conventions.

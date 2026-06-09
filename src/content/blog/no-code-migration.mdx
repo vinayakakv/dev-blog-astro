@@ -300,7 +300,7 @@ const { products } = await request<
 
 While I sometimes used `Pick<T, keys>` to mention the keys being chosen in the
 GraphQL query explicitly, I was lazy enough to just use `T` in some other cases
-:sweat_smile:! I am still looking for a way to better type GraphQL in
+😅! I am still looking for a way to better type GraphQL in
 TypeScript, please let me know if you know of other ways!
 
 ### Fixing the Initial Load Glitch
@@ -318,7 +318,7 @@ This was a big headache, and after trying every possible way to fix this
 problem, I was in no luck. I even felt that going with UI frameworks was a bad
 idea. When I experimented with other websites built with Mantine, this was not
 the case. I was checking the Mantine versions in `package.json` and thought I
-could do `npm update` to check this. Fortunately, it solved the issue :tada: by
+could do `npm update` to check this. Fortunately, it solved the issue 🎉 by
 upgrading `@mantine/core` from `v4.0.9` to `v4.1.0`.
 
 ### `Stepper` with Sandwiched Content
@@ -438,9 +438,9 @@ tags using [`next-seo`](https://www.npmjs.com/package/next-seo). Since the
 paths of the pages were substantially changed, I had to configure `308
 Permanent Redirect` for all such pages, to make new pages appear in Google. I
 had to manually write the redirect map in `next.config.js`
-:smiling_face_with_tear:.
+🥲.
 
-## The Deployment :rocket:
+## The Deployment 🚀
 
 One day, when I was still developing the website, I got a Whatsapp message from
 a customer that the website is not working. I immediately contacted them and
@@ -450,13 +450,13 @@ to place orders. The time to deploy the website to production has come!
 With the redirects ready, I proceeded to detach the domain from the Wix website
 and deleted it entirely (I deleted it fearing the duplicate content would
 affect SEO, I never took a screenshot to compare the website with the new one
-:cry:!). Then, in the Vercel dashboard, I assigned the domain
+😢!). Then, in the Vercel dashboard, I assigned the domain
 `benakastores.com` to the website, and, it was up and running!
 
 The next day, we got an order from the new website, which was amazing. I
 submitted the new sitemap to Google, and the new paths were visible after some
 two weeks. Now, the website loads much faster, shipping logic is much simpler,
-no unnecessary components and it is fully customizable :tada:. It solved all
+no unnecessary components and it is fully customizable 🎉. It solved all
 the old problems, with scope for improvements on the horizon.
 
 ## Scope for Improvements

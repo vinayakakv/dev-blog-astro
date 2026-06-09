@@ -37,7 +37,7 @@ type GetterName = `get${UppercaseLetters}${string}`
 ```
 
 We can define `UppercaseLetters` as an union of all uppercase letter literals,
-but I'm lazy to do that :sweat_smile:. Instead, let's define a constant string
+but I'm lazy to do that 😅. Instead, let's define a constant string
 containing all lowercase characters, and split it somehow to a union of
 uppercase characters.
 
@@ -126,7 +126,7 @@ type `{hello: number}` satisfies that constraint.
 type test = { hello: number } extends LazyInput ? true : false // = true
 ```
 
-Woah, seems like TS is doing something wrong here :open_mouth:, although we
+Woah, seems like TS is doing something wrong here 😮, although we
 specify the key format in `LazyInput`, TS is not respecting that at all! To
 investigate this further, let's supply a `GetterName` key, but with an invalid
 value (say `number`)
@@ -136,7 +136,7 @@ type test = { getHello: number } extends LazyInput ? true : false // = false
 ```
 
 Ah, now it is `false` and TS seems back alive. Does it mean that TS is
-validating the type of the values, but not the keys:thinking:? Btw, what does
+validating the type of the values, but not the keys🤔? Btw, what does
 the `extends` is checking, exactly?
 
 ### The `extends` Keyword in Type Expressions
@@ -309,7 +309,7 @@ type t3 = Lazy<{
 Which is now cool, as it says we can't have incompatible keys on the `Lazy`
 type. However, we still have to enforce it at the compile time, which we now do
 at the function definition part. Finally, we are out of the TS rabbithole
-:tada:.
+🎉.
 
 ## The new `lazy()`
 
@@ -435,7 +435,7 @@ const lazyObject = // same as before
 console.log(Object.keys(lazyObject)) // []
 ```
 
-Wow, it is still `[]` :cry:. Without `ownKeys` override though, it was
+Wow, it is still `[]` 😢. Without `ownKeys` override though, it was
 `["getBoolean", "getString", "getNumber"]`. We are still better than that, but
 have to make our new keys visible to JS. Turns out that we have to make them
 `enumerable` and `configurable`. To do this, we can override the
@@ -468,7 +468,7 @@ number: 21}
 
 ```
 
-Nice, we are seeing the expected things now :smile:.
+Nice, we are seeing the expected things now 😄.
 
 ## Closing thoughts
 
@@ -519,7 +519,7 @@ Try this code sample in
 
 - The `Restrict<>` type seems incomplete, for example, a call to `lazy(2)` is
   still valid, though I didn't understand why this works yet. Maybe a TS Bug?
-  :thinking:
+  🤔
 
 - Anything else, you tell me!
 
@@ -537,4 +537,4 @@ Try this code sample in
 
 There can be some typos in this writing, I was too lazy to spell check the
 article since writing it took an entire day. Hope you understand me
-:upside_down_face:
+🙃
