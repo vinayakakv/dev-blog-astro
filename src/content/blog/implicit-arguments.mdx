@@ -56,11 +56,11 @@ Several things are going on here, let's break them down one by one:
 
 - The funny `_`s are a shorthand to access function arguments; the First `_` is
   of type `String`, and the second `_` is of type `B` (= `String`). You can't
-  write a third `_`, that's an error :sweat_smile:
+  write a third `_`, that's an error 😅
 
 - `{...}` is a shorthand for the funciton body, otherwise you would have
   written `strings.foldRight("")((a, b) => a + separator + b)`; Notice two set of
-  arguments `foldRight()()`, don't worry, we will address it right away :smile:
+  arguments `foldRight()()`, don't worry, we will address it right away 😄
 
 Then, we invoke this function and get a return value from anywhere.
 
@@ -185,7 +185,7 @@ object Main {
 
 Here, the `object ...` is a singleton object, which can define methods as well.
 Think of it as a `static` method. When we have implicit values present in
-multiple scopes, the closest one is picked first (as expected :grin:).
+multiple scopes, the closest one is picked first (as expected 😁).
 
 ```scala
 object ImplicitHelper {} // Same as before
@@ -237,7 +237,7 @@ the `delimiter` to the argument of `contactStrings`
 Since the implicit arguments can be inferred directly from the code without
 analyzing all the imports in all scopes, debugging others' code can be hard.
 Fortunately, IntelliJ has an option to _explicitly_ show the `implicit`
-variables :tada:. Just enable it from `View -> Show Implicit Hints` (you might
+variables 🎉. Just enable it from `View -> Show Implicit Hints` (you might
 need Scala Plugin to do this). With this option enabled, the editor window
 looks like this,
 
@@ -279,10 +279,10 @@ this,
 > Because implicit conversions can have pitfalls if used indiscriminately the
 > compiler warns when compiling the implicit conversion definition.
 
-So, we are making it explicit that we are using implicit conversions :smile:
+So, we are making it explicit that we are using implicit conversions 😄
 (BTW, conversion = function).
 
-## Implicitly Implicit :sunglasses:
+## Implicitly Implicit 😎
 
 We have already seen that we can bring in `implicit` values in the scope using
 `import`. If we can have multiple `implicit` values defined in the imported

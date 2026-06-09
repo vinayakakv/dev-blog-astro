@@ -1,0 +1,134 @@
+---
+slug: cdn-things
+title: "404 in the US, 200 in the India"
+description: "How we identified and fixed a CDN issue that kept us awake at the night"
+date: "2026-06-09"
+tldr: |
+  - We were caught up in the middle of the night by a weird situation: "The UI loads fine in India, but 404s in the US."
+  - We pinned the issue down to the CDN almost immediately, and invalidating the CDN fixed the issue for fresh sessions.
+  - We found out that rolling releases, combined with a long cache lifetime and negative caching, caused the issue.
+  - We had to resort to renaming the JS chunks in order to bypass browsers caching the negative response too.
+  - While debugging and fixing this issue, we came across a scaling configuration issue that we also fixed with the help of ChatGPT.
+  - We are exploring ways to host static files for the frontend while avoiding these caveats in the coming days.
+
+categories: []
+---
+
+Half a year has passed since I wrote the last article, [reviewing 2025](/blog/2025-review), and we have gotten busy at work, building an embeddable widget UI that is extremely customizable. We even joke that the UI is designed to be customizable to death! While the story of the UI is an article for a later date, an interesting thing happened a few days ago when some of the folks on our team were able to see our widget loading, and some of us were not. In this article, let's go through the setup, scenario, what we did to debug it, and the learnings from the incident.
+
+## The Setup
+
+Our UI is a plain React app, packaged into a custom HTML element intended to be embedded on other websites. A few days back, we observed that the app JS bundle size was pretty large, as is normal with React 😅, which caused delays in loading the widget. Since our UI does not need _all_ components to start with, we decided to split the app bundle, resulting in an entry point JS file and several chunks. We decided not to cache the entry point JS, so the rollouts could be seen instantly by users. However, the chunks were cached indefinitely, as they were hash-based. The NGINX config looked something like this:
+
+```conf
+location /chunks/ {
+    root /usr/share/nginx/html;
+
+    # Chunks are content-hashed: safe to cache indefinitely — hash changes with content
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+
+    try_files $uri =404;
+}
+
+location /entry.js {
+    root /usr/share/nginx/html;
+
+    # Entry file should be revalidated so clients discover new chunk hashes
+    add_header Cache-Control "no-cache" always;
+
+    try_files $uri =404;
+}
+```
+
+This setup worked flawlessly across many rapid release cycles for us — until it broke.
+
+## Geographically Dependant Response Codes
+
+At 10 PM IST on the fateful day, a few members of our team noted that our widget was not appearing on several websites. When we visited the same websites, we could see the widget, so the issue was not reproducible for us. We asked them to force-refresh the browser cache with `Cmd + Shift + R`, but that did not fix much. One observant engineer noticed that one of the chunks was returning a 404 only in the US, not in India.
+
+![It works in India, not the US!](./images/404-meme.png)
+
+This observation was very critical, as these geographically dependent behaviours had little to do with our origin servers and more to do with the caches along the way. We use Google CDN to cache our content, so invalidating it was a realistic option. Just to double-check, I logged in to the backend pod in k8s and verified that the 404ing chunk was actually present there.
+
+Before invalidating the cache, we wanted to check whether the 404 response was served with cache headers, and it indeed was. A `curl -v` revealed that the `404` response had the header `Cache-Control: public, max-age=31536000, immutable`, making the CDN cache it indefinitely once it saw the response! We cleared the cache immediately, and the 404s were gone.
+
+## Why did it happen in the first place?
+
+No incident is complete without understanding and resolving the root cause. Since we have multiple pods serving traffic in production, during a rolling release, some pods might be running an older version while others might be running a newer version. An HTTP request can go to either the new pod or the old pod, as the requests are load-balanced. A possible scenario where a chunk returns a 404 and gets saved in the cache might look as follows:
+
+1. `GET /entry.js` goes to a pod running the new version. This JS now references `chunks/6ab87e.js`.
+2. `GET /chunks/6ab87e.js` goes to a pod running the old version, and it returns a 404.
+3. Since the 404 has cache headers, the CDN respects them and never makes a new request to the backend origin.
+
+The key here is that Google CDN supports negative caching, i.e., caching negative HTTP responses. Since our cache headers specified an indefinite duration, the response did not get cleared from the cache.
+
+## The Solution
+
+We could have set a shorter cache duration for the 404s or used the default value provided by Google CDN. But we wanted to get rid of negative caching entirely for the time being, so we updated the NGINX config to set `no-cache`, with the help of ChatGPT. The updated NGINX block looks like this:
+
+```conf
+location /chunks/ {
+    root /usr/share/nginx/html;
+
+    # Only applies to normal successful/static responses, not 404.
+    add_header Cache-Control "public, max-age=31536000, immutable";
+
+    try_files $uri @chunk_404;
+}
+
+location @chunk_404 {
+    add_header Cache-Control "no-store" always;
+    add_header Access-Control-Allow-Origin "*" always;
+    add_header Cross-Origin-Resource-Policy "cross-origin" always;
+    return 404;
+}
+
+location /entry.js {
+    root /usr/share/nginx/html;
+
+    # Entry file should be revalidated so clients discover new chunk hashes
+    add_header Cache-Control "no-cache" always;
+
+    try_files $uri =404;
+}
+```
+
+Here, we have a `@chunk_404` location that handles setting the `no-cache` value, making the subsequent requests reach the backend server and get cached. Problem solved, right?!
+
+## The Bigger Problem
+
+There was a bigger problem lying ahead of us. The same observant engineer who figured out that it was a geographically dependent issue asked how long it would take for browsers to see this new JS. For new user sessions, they would obviously start getting the value from the CDN, and the browser would cache the JS. However, in browsers where the 404 is already cached, they won't make a request to the backend origin, as the cache lifetime is very long. **We can invalidate the CDN cache, but we have no control over end users' browser caches!**
+
+We decided to do a release with a slight modification to the chunk names instead. We use Vite to build the frontend, and changing the chunk names was easy. We rolled the change out with the modified chunk names, and our widget was visible again everywhere!
+
+## CORS issues in the middle
+
+While we did the release with modified chunk names, we observed the API calls taking significantly longer than usual, with some timing out with 504s. K8s indicated that one pod was repeatedly restarting. In case of high CPU usage, the liveness probes time out and K8s restarts the pod, causing 504s. We had already set up a horizontal pod autoscaler for this purpose, but it had not kicked in yet. Looking into the pod metrics, the CPU and memory looked normal; however, the backend NodeJS container was at a higher load than the frontend NGINX container. The autoscaler was not kicking in, as the metric was calculated as the sum of the load of each container, which was still low.
+
+To make things stable, I quickly increased the scale manually, overriding the autoscaler. Then, I turned to ChatGPT to modify the YAML to target container metrics instead of pod metrics. Once applied, the autoscaler scaled the pods to the same level that I had manually set, stabilizing the traffic. The difference in the autoscaler configuration looks like this:
+
+```diff
+ spec:
+   metrics:
+-    - resource:
+-        name: cpu
+-        target:
+-          averageUtilization: 50
+-          type: Utilization
+-      type: Resource
++    - type: ContainerResource
++      containerResource:
++        name: cpu
++        container: <container_name>
++        target:
++          type: Utilization
++          averageUtilization: 50
+```
+
+## Lessons Learnt and Moving Forward
+
+We configured the CDN very easily in Google Kubernetes Engine by adding annotations to the YAMLs. However, when combined with rolling frontend releases and long cache lifetimes, it can become a problem. In the long term, we will explore more robust release strategies.
+
+## AI Usage Disclosure
+
+AI was not used in the original prose, style, or flow of this article. ChatGPT was used to check and correct spelling, grammar, and punctuation. ChatGPT Images was used to generate the meme used in the article. Other uses of AI while debugging the issue are mentioned in the article.
