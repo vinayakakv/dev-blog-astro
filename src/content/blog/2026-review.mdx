@@ -1,0 +1,141 @@
+---
+slug: 2026-review
+title: "2026 - Year In Review"
+description: "A summary of what I did in 2026."
+date: "2026-12-06"
+tldr: |
+  In this article, I go through what I worked on this year, both at work and on my own:
+   1. How we use the "customizable to death" UI in production and how it serves our needs
+   2. How we gradually adopted agentic development and what we’re seeing so far
+   3. How agents worked together over a weekend to help us migrate our UI
+   4. How I use MCP for everything from debugging outages to editing videos
+   5. What we vibe-code and how much review it gets
+   6. What we learnt about designing prompts and tools for customer-facing agents
+   7. How we handle cross-platform personalization and API permissions
+   8. How we handled CDN issues and a database overload
+   9. What I’m running on my Raspberry Pi homelab
+   10. How I got my Nikon Z30 to close its shutter during lens changes
+   11. The private apps my friends and I built for ourselves
+   12. What’s ahead next year
+
+categories: []
+---
+
+The years fly by nowadays. I closed last year’s review by talking about the "customizable to death" UI and a few personal projects I was working on. This year, I kept working on those projects and started a few new ones. In this review, I’ll share how those projects have progressed and what I’ve been building since.
+
+## 1. "Customizable to Death" in action!
+
+We finished building the "customizable to death" UI with several knobs for customization.
+
+- **Basic CSS Knob.** We use it to control which elements are visible and how they’re styled. We added data attributes to several elements so we can target them directly. CSS classes work too. This helped us handle requests to hide or restyle specific elements.
+- **Theme Knob.** We built our UI on top of Material UI (MUI), whose theming system lets us tune colors, shapes, animations, and more. We expose the theme configuration through structured JSON and CSS variables. When a retailer asked for a custom theme, we built one to make our UI feel like part of their site.
+- **JSON Knob.** This is the most flexible knob. It lets us customize both the UI and the flows between pages. We’ve yet to use it to build custom experiences for individual retailers. So far, we’ve used named configurations to roll out new features to some retailers while keeping the classic look and feel for others (more on that later!).
+
+We’re building a UI so our team and retailers can make these customizations themselves, with help from an embedded AI agent (should we call it SI now? 😜).
+
+## 2. Advent of agentic coding
+
+We adopted AI slowly in our development workflow. We started by copying and pasting code back and forth with ChatGPT, then used it to write standalone scripts before switching to Claude Code and Codex.
+
+We now use Claude Code and Codex throughout our workflow, with MCP integrations for developer tools and ticket management. We’ve found agents useful for auditing UI accessibility, running automated tests for scoped changes, and following patterns in existing code. In new codebases, we’ve seen agent-written code get out of hand quickly. We still have people review the code, and shipping small changes frequently makes those reviews easier.
+
+Our decision to adopt monorepos [back in 2023](/blog/2023-review) has paid off. Coding agents can now see how the code fits together across services in a single repository. When a new project ran into dependency conflicts, we gave it a separate pnpm workspace within the same repository. We’re sold on monorepos now, and our CI/CD pipelines and the way we build dependency graphs are more streamlined than ever.
+
+## 3. A2A workflows
+
+This year, we moved our retailer-facing frontend to the "customizable to death" platform. We had to preserve the look and feel of each retailer’s product pages. The new platform gave us enough flexibility to recreate those designs, but doing it by hand across our entire retailer base was still a challenge.
+
+We spun up an AI agent and asked it to open the old and new versions side by side. It adjusted CSS and feature flags until the new version matched the old one pixel for pixel. The browser MCP let it use our existing browser profiles. To run the work in parallel, we set up agents on multiple laptops, divided up the retailers (using agents, obviously), and had the agents share what they learned and track their progress through a shared Git repository. It reminded us of how agents improvised a message board to coordinate, as described in [OpenAI’s Hugging Face incident report](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf).
+
+We let the agents run in a sandbox over the weekend, and they covered most of our retailer base. We then asked them to build a dashboard so we could compare the before and after for each retailer and trigger the migration ourselves. We kept that decision with a human reviewer for accountability. With this workflow, we finished 80% of the work in a week. The remaining 20% needed more hands-on work.
+
+More recently, we also migrated retailers whose mobile apps used legacy SDKs. We implemented server-side shims and tested the apps on our phones. Nginx redirect rules helped, and Codex repeatedly installed the apps, reverse-engineered how they worked, and helped fix issues that kept our embedded app from rendering. It even made a meme about how we did the work!
+
+![A comic about using Nginx and a desk full of phones to migrate without merchant app changes.](./images/2026-review-migration-meme.webp)
+
+## 4. Power of the MCP
+
+A good harness gives agents the tools they need to get things done. Skills and computer use can cover some of the same ground, and MCP still has a place in our workflow. At work, we used the SigNoz MCP integration to create dashboards and alerts. When version incompatibilities got in the way, the agent cloned the SigNoz repository and figured out which APIs to call. During an outage, the agent used traces alongside its knowledge of our codebase to help us triage the issue.
+
+I recently used DaVinci Resolve through MCP to create a teaser for one of my photoblog posts, and I learnt a lot about video editing in the process. I also used it to color-grade and apply filters to a few of my drone shots (follow me on Instagram to see them!). I can now learn professional editing techniques on my own footage, telling my own stories without following a tutorial!
+
+I also used Blender through MCP to turn a 2D house plan into a 3D model so I could get a sense of the space and lighting. I’d drawn the original plan myself in AutoCAD. I still want to try AutoCAD’s agentic features and see what I can do with them!
+
+## 5. Philosophy of Vibing
+
+LLMs make it easy to generate code. Keeping it maintainable over time is still a challenge. I’ve seen LLMs build systems that work well at first and are more complicated than the requirements call for. That extra complexity makes each round of changes harder. Experience helps you develop a _taste_ for what makes code simple and elegant. That’s what I look for in code reviews, and what we aim for when we build something.
+
+Business expectations have risen in the age of AI. We tailor the depth of our reviews to the scope and impact of each change. We pay particular attention to reviewing and testing our core, business-critical software. This lets us ship faster and clear roadblocks, especially when a small tool makes day-to-day operations easier.
+
+## 6. Prompt Engineering and Tool Engineering
+
+Our use of AI has expanded beyond backend systems into customer-facing applications. We still see the same “stochastic parrot” behaviour we [observed last year](/blog/2025-review/#1-mcp). One of my friends even got an agent to write code for breadth-first and depth-first search as part of a homework assignment, which was well outside its job description! We eventually added safeguards to both the prompt and the infrastructure to help prevent prompt injection.
+
+Controlling the agent’s behaviour and tone remained a challenge as business requirements kept changing. Even a small change to the system prompt could make a big difference in how the agent behaved. We now use evals and automated tests run by coding agents to check each prompt change.
+
+We saw similar behaviour with the image model we used for virtual try-on. Sometimes it made people smile or added bangles they weren’t wearing. Tweaking the prompt helped only a little. We found it much harder to put guardrails in place for multimodal use cases like this one!
+
+We also learnt a lesson about tool design. Exposing our APIs as tools can leave a gap between what each tool does and what the agent needs to accomplish. We ended up redesigning our tools. For example, if the goal is to create a user and recommend movies in one step, a single `create_user_and_recommend_movies` tool might be all we need. With separate `create_user` and `recommend_movies` tools, the agent needs two calls to complete the task.
+
+We’ve also learnt to keep the system prompt short and focused on behaviour. The tools, their descriptions, and their return values define the business rules and boundaries. This way, we can ship new tools without touching the system prompt.
+
+## 7. Building bridges
+
+This year, I also worked on making personalization more consistent across platforms. Each platform uses its own IDs, so part of the work involved matching the IDs that refer to the same user.
+
+The ID mapping tells us which user a request is about. Our APIs use role-based permissions to determine what data the caller can access. We define those permissions in JSON using CASL, drawing inspiration from AWS IAM. We designed the system ourselves and used AI to help us iterate on the code faster.
+
+## 8. Outages and how we handled them
+
+With ScyllaDB powering most of our production workloads, we had a relatively calm year. We ran into a few CDN issues, including [one where our UI loaded in India but returned a 404 in the US](/blog/cdn-things/). We also had an outage when our database couldn’t keep up with a spike in reads.
+
+ScyllaDB reads were fast enough that we’d never felt the need to put a cache in front of it. The spike came from repeated reads of a small configuration table. We switched NGINX to maintenance mode to give our backend and database a little breather.
+
+With the help of coding agents and the SigNoz MCP integration, we quickly tracked down the cause. We rolled out an in-memory cache for the configuration table, which resolved the issue. We also added distributed cache invalidation using a message that reached all healthy pods through our message queue.
+
+So, be sure to cache small datasets you read frequently!
+
+## 9. My self-hosting setup
+
+My self-hosted photo library has been running on Immich all year without interruption. With help from Codex, I set up an Ansible repository to deploy Tailscale, Immich, Immich Public Proxy behind a Cloudflare Tunnel, Jellyfin, and Copyparty. I use Copyparty to upload files to the server from my browser and Finamp to listen to my Jellyfin music library on my phone.
+
+I’ve configured these services so I can access them only through the Tailscale IP address. Since Docker Compose alone couldn’t guarantee that Tailscale would start first, I use systemd services to control the boot order.
+
+Overall, the Pi is running smoothly with a 16 GB USB drive as the boot disk, a 1 TB data drive, and scheduled jobs to free up disk space. I still have to set up backups!
+
+## 10. Hacking with AI!
+
+I enjoy photographing landscapes and regularly share my photos on [my photoblog](https://me.vinayakakv.com/). I own a Nikon Z30 and an older DSLR. The Z30 is lightweight and modern, but it feels more fragile than my old DSLR. One thing that bothers me about the Z30 is that the sensor is exposed to dust when I change lenses. Some cameras protect the sensor by closing the shutter or lowering a separate barrier over it.
+
+I wanted the shutter on my Z30 to close during lens changes, so I started looking through the firmware with Codex for a function that would do just that. We eventually found one and tested the modified firmware on the camera. It took a few rounds of tweaking the firmware and checking the results, but I got it working! Check out the video below to see it in action.
+
+<video
+  controls
+  playsinline
+  preload="metadata"
+  width="480"
+  height="854"
+  style="max-width: 100%; height: auto;"
+  aria-label="Nikon Z30 shutter closing during a lens change"
+  src="/nikon-z30-shutter.mp4"
+>
+  [Watch the Nikon Z30 demo](/nikon-z30-shutter.mp4)
+</video>
+
+I love being able to add features to devices I already own without having to upgrade. Whether that’s good or bad depends on whom you ask! I even came across [a story on Hacker News](https://news.ycombinator.com/item?id=50463399) about someone who used Claude Code and Codex to reverse-engineer the engine control unit in their 1994 Jeep.
+
+## 11. Personal Private Software
+
+As coding agents become more accessible, more people can build their own tools, pick the features they want, and keep their data to themselves.
+
+I built a habit tracker and journaling app that works completely offline. The backend and database run on the Raspberry Pi in my homelab. The frontend is a single-page app that syncs whenever it can reach the backend. If two versions of a record conflict, the latest one wins. Since I’m the only user, I didn’t need any CRDTs! I also use Qwen2.5-7B-Instruct (`qwen2.5-7b-instruct-q5_k_m.gguf`) locally to summarize my journal entries and generate to-do lists.
+
+I’m not alone in building personal private software. One of my friends built [RoadLedger](https://vinyasns.github.io/RoadLedger/), an offline-first app for tracking vehicle stats. Another built [Vitals](https://vitals-web-725714306731.asia-south1.run.app/), a personal OS for tracking workouts and finances.
+
+AI-generated UIs tend to look alike, but for personal use, I’m fine with that as long as the app works well. For businesses, I think the moat is in getting people to use the software and pay for it!
+
+## 12. Looking forward
+
+We have an exciting year ahead! Competition in AI is heating up, the security landscape keeps changing, and I’m excited to see what we can build as AI gets more capable. I still have plenty to do, from improving the performance of our existing systems to building new ones.
+
+Wishing you a happy new year in advance!
