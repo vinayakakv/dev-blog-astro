@@ -1,0 +1,81 @@
+---
+import { mountain } from "../portfolio"
+---
+
+<div class="mountain">
+  <iframe
+    src={new URL("?embed=true", mountain).href}
+    loading="lazy"
+    title="Top Mountain, interactive 3D view of the Western Ghats"></iframe>
+  <div class="caption">
+    <a href={mountain} target="_blank" rel="noopener noreferrer"
+      >Top mountain - playground ↗</a
+    >
+    <span></span>
+  </div>
+</div>
+
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>(".mountain iframe")!
+  const link = document.querySelector<HTMLAnchorElement>(".mountain a")!
+  const status = document.querySelector<HTMLElement>(".mountain .caption span")!
+  const viewer = new URL(frame.src)
+  window.addEventListener("message", ({ origin, source, data }) => {
+    if (
+      source !== frame.contentWindow ||
+      origin !== viewer.origin ||
+      data?.type !== "top-mountain"
+    )
+      return
+    if (typeof data.status === "string") status.textContent = data.status
+    if (data.camera) {
+      const url = new URL(viewer.pathname, viewer.origin)
+      for (const key of ["yaw", "pitch", "zoom", "shift"]) {
+        const value = data.camera[key]
+        if (!Number.isFinite(value)) return
+        url.searchParams.set(key, String(value))
+      }
+      link.href = url.href
+    }
+  })
+</script>
+
+<style>
+  .mountain {
+    min-width: 0;
+  }
+  iframe {
+    display: block;
+    border: 0;
+    border-radius: 1.25rem;
+    width: 100%;
+    aspect-ratio: 1.32;
+    background: #172435;
+  }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    margin: 0.8rem 0 0.25rem;
+    font-size: 0.93rem;
+  }
+  a {
+    font-weight: 600;
+  }
+  span {
+    font:
+      0.77rem/1.5 "JetBrains Mono Variable",
+      monospace;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .mountain {
+      margin-top: 1.5rem;
+    }
+    .caption {
+      font-size: 0.85rem;
+    }
+  }
+</style>

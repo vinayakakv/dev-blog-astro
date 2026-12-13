@@ -1,0 +1,18 @@
+---
+import BaseHead from "../components/BaseHead.astro"
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import { intro } from "../portfolio"
+const { title, description = intro.summary } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><BaseHead
+      title={title + " — Vinayaka K V"}
+      description={description}
+    /></head
+  >
+  <body><Header /><main class="portfolio"><slot /></main><Footer /></body>
+</html>

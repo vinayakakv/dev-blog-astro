@@ -1,23 +1,61 @@
 ---
-import BaseHead from "../components/BaseHead.astro"
-import Header from "../components/Header.astro"
-import Footer from "../components/Footer.astro"
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts"
-import { Content as Intro } from "../content/intro.md"
+import Page from "../layouts/Page.astro"
+import Terrain from "../components/Terrain.astro"
+import Work from "../components/Work.astro"
+import Writing from "../components/Writing.astro"
+import Outdoors from "../components/Outdoors.astro"
+import { intro, experience } from "../portfolio"
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  </head>
-  <body>
-    <Header />
-    <main>
-      <section>
-        <Intro />
-      </section>
-    </main>
-    <Footer />
-  </body>
-</html>
+<Page title="Software engineer">
+  <div class="hero">
+    <div>
+      <h1>{intro.greeting}<br /><em>{intro.headline}</em></h1>
+      <p>{intro.summary}</p>
+      <div class="actions">
+        <a class="button" href="#work">View work ↓</a><a href="#contact"
+          >Get in touch ↗</a
+        >
+      </div>
+    </div>
+    <Terrain />
+  </div>
+  <div class="block" id="work">
+    <div class="heading">
+      <h2>Selected work</h2><a href="/projects/">All projects →</a>
+    </div><Work limit={4} />
+  </div>
+  <div class="block" id="experience">
+    <div class="heading"><h2>Professional experience</h2></div>
+    {
+      experience.map(({ company, logo, roles }) => (
+        <div class="employer">
+          <h3>
+            <img src={logo} alt="" width="40" height="40" />
+            {company}
+          </h3>
+          {roles.map(({ dates, title, location, highlights }, index) => (
+            <details open={index === 0 && roles.length > 1}>
+              <summary>
+                <small>{dates}</small>
+                <span>{title}</span>
+              </summary>
+              {location && <p class="role-location">{location}</p>}
+              <ul>
+                {highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="block">
+    <div class="heading">
+      <h2>Selected writing</h2><a href="/blog/">All posts →</a>
+    </div><Writing selected />
+  </div>
+  <Outdoors />
+</Page>

@@ -1,0 +1,21 @@
+---
+import { projects } from "../portfolio"
+import Art from "./Art.astro"
+---
+
+<div class="work">
+  {
+    projects.slice(0, Astro.props.limit).map((p) => (
+      <a href={"/projects/" + p.id + "/"}>
+        <>
+          <Art id={p.id} />
+          <small>{p.category}</small>
+          <h3>
+            {p.title} <span>↗</span>
+          </h3>
+          <p>{p.summary}</p>
+        </>
+      </a>
+    ))
+  }
+</div>

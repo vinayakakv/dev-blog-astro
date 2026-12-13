@@ -1,0 +1,29 @@
+---
+import { getPosts } from "../content.config"
+import { selectedWriting } from "../portfolio"
+const posts = (await getPosts()).sort((a, b) => +b.data.date - +a.data.date)
+---
+
+<div class="writing">
+  {
+    posts
+      .filter(
+        (post) => !Astro.props.selected || selectedWriting.includes(post.id),
+      )
+      .map(({ id, data }) => (
+        <a href={"/blog/" + id + "/"}>
+          <>
+            <small>
+              {data.date.toLocaleDateString("en-GB", {
+                year: "numeric",
+                month: "short",
+                timeZone: "UTC",
+              })}
+            </small>
+            <span>{data.title}</span>
+          </>
+          ↗
+        </a>
+      ))
+  }
+</div>
