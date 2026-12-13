@@ -1,14 +1,18 @@
 ---
-import { projects } from "../portfolio"
+import type { CollectionEntry } from "astro:content"
 import Art from "./Art.astro"
+interface Props {
+  projects: CollectionEntry<"projects">[]
+}
+const { projects } = Astro.props
 ---
 
 <div class="work">
   {
-    projects.slice(0, Astro.props.limit).map((p) => (
-      <a href={"/projects/" + p.id + "/"}>
+    projects.map(({ id, data: p }) => (
+      <a href={"/projects/" + id + "/"}>
         <>
-          <Art id={p.id} />
+          {p.image && <Art image={p.image} alt={p.imageAlt} />}
           <small>{p.category}</small>
           <h3>
             {p.title} <span>↗</span>

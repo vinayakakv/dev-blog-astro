@@ -1,14 +1,23 @@
 ---
 import Page from "../../layouts/Page.astro"
 import Art from "../../components/Art.astro"
-import { projects } from "../../portfolio"
-export function getStaticPaths() {
+import { render, type CollectionEntry } from "astro:content"
+import { getProjects } from "../../content.config"
+export async function getStaticPaths() {
+  const projects = await getProjects()
   return projects.map((project, i) => ({
     params: { id: project.id },
     props: { project, next: projects[(i + 1) % projects.length] },
   }))
 }
-const { project: p, next } = Astro.props
+type Project = CollectionEntry<"projects">
+interface Props {
+  project: Project
+  next: Project
+}
+const { project, next } = Astro.props
+const p = project.data
+const { Content } = await render(project)
 ---
 
 <Page title={p.title} description={p.summary}
@@ -16,16 +25,16 @@ const { project: p, next } = Astro.props
     <a href="/projects/">← All projects</a><h1>{p.title}</h1><small
       >{p.category}</small
     >
-    <p>{p.summary}</p><Art id={p.id} /><p>{p.approach}</p><p>{p.decision}</p>
+    <p>{p.summary}</p>{p.image && <Art image={p.image} alt={p.imageAlt} />}
+    <Content />
     {
-      p.links.map(([label, url]) => (
-        <p>
-          <a href={url}>{label}</a>
-        </p>
-      ))
+      next.id !== project.id && (
+        <div class="block">
+          <a href={"/projects/" + next.id + "/"}>
+            Next project · {next.data.title} →
+          </a>
+        </div>
+      )
     }
-    <div class="block">
-      <a href={"/projects/" + next.id + "/"}>Next project · {next.title} →</a>
-    </div>
   </div></Page
 >

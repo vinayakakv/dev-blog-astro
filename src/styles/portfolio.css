@@ -186,36 +186,19 @@ body :is(.mast, .portfolio, .contact) a:is(:hover, [aria-current]),
 .art {
   border-radius: 10px;
   overflow: hidden;
-  background: #e1e3f7;
-  color: #53598a;
   margin-bottom: 1.35rem;
 }
-.art svg {
+.art img {
   display: block;
   width: 100%;
+  height: auto;
   transition: transform 0.45s;
 }
-.search {
-  background: #14493c;
-  color: #a4dfba;
+.work .art img {
+  aspect-ratio: 500 / 260;
+  object-fit: cover;
 }
-.shopify {
-  background: #e6eedc;
-  color: #91ae73;
-}
-.benaka {
-  background: #f7e3c9;
-  color: #ac5826;
-}
-.cloud {
-  background: #d6eaf8;
-  color: #305b87;
-}
-.pi {
-  background: #ffdfde;
-  color: #953544;
-}
-.work a:hover .art svg {
+.work a:hover .art img {
   transform: scale(1.045);
 }
 .work a:hover {
@@ -436,7 +419,7 @@ body footer.contact {
   html {
     scroll-behavior: auto;
   }
-  .work a:hover .art svg {
+  .work a:hover .art img {
     transform: none;
   }
 }

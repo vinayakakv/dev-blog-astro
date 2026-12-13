@@ -1,6 +1,9 @@
 ---
 import Page from "../../layouts/Page.astro"
 import Work from "../../components/Work.astro"
+import { getProjects } from "../../content.config"
 ---
 
-<Page title="Projects"><h1>Projects</h1><Work /></Page>
+<Page title="Projects"
+  ><h1>Projects</h1><Work projects={await getProjects()} /></Page
+>

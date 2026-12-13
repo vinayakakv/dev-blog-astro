@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" font-family="Arial, sans-serif" viewBox="0 0 500 260" fill="none" stroke="#91ae73">
+  <rect width="500" height="260" stroke="none" fill="#e6eedc" />
+  <ellipse cx="250" cy="174" rx="90" ry="22" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="111" ry="30" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="132" ry="38" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="153" ry="46" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="174" ry="54" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="195" ry="62" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="216" ry="70" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="237" ry="78" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="258" ry="86" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="279" ry="94" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="300" ry="102" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="321" ry="110" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="342" ry="118" opacity=".32" />
+  <ellipse cx="250" cy="174" rx="363" ry="126" opacity=".32" />
+  <g transform="rotate(-9 250 130)" stroke="none">
+    <path d="M224 96C224 18 279 18 279 96M240 96C240 34 290 34 290 96" stroke="#508024" stroke-width="6" />
+    <path d="M193 93L289 68 302 207 178 187Z" fill="#83b936" />
+    <path d="M289 68L310 84 324 199 302 207Z" fill="#56881f" />
+    <text x="217" y="170" fill="white" font-family="Georgia" font-size="97" font-weight="bold" font-style="italic">
+S
+</text>
+  </g>
+</svg>
