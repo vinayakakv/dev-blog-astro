@@ -1,0 +1,15 @@
+---
+import Link from "./Link.astro"
+import { intro } from "../portfolio"
+---
+
+<p>
+  {intro.summary} I also run a
+  <Link href="https://benakastores.com">retail business</Link> of my own.
+</p>
+
+<style>
+  p :global(a) {
+    white-space: nowrap;
+  }
+</style>

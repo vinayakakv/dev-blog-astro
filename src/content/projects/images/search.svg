@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" font-family="Arial, sans-serif" viewBox="0 0 500 260" fill="none" stroke="#a4dfba">
+  <rect width="500" height="260" stroke="none" fill="#14493c" />
+  <path opacity=".46" d="M-20 30 C150 -65 310 390 520 100" />
+  <path opacity=".46" d="M-20 35 C150 -55 310 378 520 104" />
+  <path opacity=".46" d="M-20 40 C150 -45 310 366 520 108" />
+  <path opacity=".46" d="M-20 45 C150 -35 310 354 520 112" />
+  <path opacity=".46" d="M-20 50 C150 -25 310 342 520 116" />
+  <path opacity=".46" d="M-20 55 C150 -15 310 330 520 120" />
+  <path opacity=".46" d="M-20 60 C150 -5 310 318 520 124" />
+  <path opacity=".46" d="M-20 65 C150 5 310 306 520 128" />
+  <path opacity=".46" d="M-20 70 C150 15 310 294 520 132" />
+  <path opacity=".46" d="M-20 75 C150 25 310 282 520 136" />
+  <path opacity=".46" d="M-20 80 C150 35 310 270 520 140" />
+  <path opacity=".46" d="M-20 85 C150 45 310 258 520 144" />
+  <path opacity=".46" d="M-20 90 C150 55 310 246 520 148" />
+  <path opacity=".46" d="M-20 95 C150 65 310 234 520 152" />
+  <path opacity=".46" d="M-20 100 C150 75 310 222 520 156" />
+  <path opacity=".46" d="M-20 105 C150 85 310 210 520 160" />
+  <path opacity=".46" d="M-20 110 C150 95 310 198 520 164" />
+  <path opacity=".46" d="M-20 115 C150 105 310 186 520 168" />
+  <path opacity=".46" d="M-20 120 C150 115 310 174 520 172" />
+  <path opacity=".46" d="M-20 125 C150 125 310 162 520 176" />
+  <path opacity=".46" d="M-20 130 C150 135 310 150 520 180" />
+  <path opacity=".46" d="M-20 135 C150 145 310 138 520 184" />
+  <path opacity=".46" d="M-20 140 C150 155 310 126 520 188" />
+  <path opacity=".46" d="M-20 145 C150 165 310 114 520 192" />
+  <path opacity=".46" d="M-20 150 C150 175 310 102 520 196" />
+  <path opacity=".46" d="M-20 155 C150 185 310 90 520 200" />
+  <path opacity=".46" d="M-20 160 C150 195 310 78 520 204" />
+  <path opacity=".46" d="M-20 165 C150 205 310 66 520 208" />
+  <path opacity=".46" d="M-20 170 C150 215 310 54 520 212" />
+  <path opacity=".46" d="M-20 175 C150 225 310 42 520 216" />
+  <path opacity=".46" d="M-20 180 C150 235 310 30 520 220" />
+  <path opacity=".46" d="M-20 185 C150 245 310 18 520 224" />
+  <path opacity=".46" d="M-20 190 C150 255 310 6 520 228" />
+  <path opacity=".46" d="M-20 195 C150 265 310 -6 520 232" />
+  <path opacity=".46" d="M-20 200 C150 275 310 -18 520 236" />
+  <path opacity=".46" d="M-20 205 C150 285 310 -30 520 240" />
+  <path opacity=".46" d="M-20 210 C150 295 310 -42 520 244" />
+  <path opacity=".46" d="M-20 215 C150 305 310 -54 520 248" />
+  <rect x="74" y="105" width="352" height="50" rx="25" fill="#fdfdf9" stroke="none" />
+  <g stroke="#1c4939" stroke-width="2">
+    <circle cx="103" cy="128" r="7" />
+    <path d="m108 133 6 6" />
+  </g>
+  <text x="128" y="135" stroke="none" fill="#233f34" font-size="14">
+A linen shirt for a summer hike
+</text>
+  <circle cx="400" cy="130" r="17" fill="#194f40" />
+  <path d="M393 130h14m-6-6 6 6-6 6" stroke="white" stroke-width="1.6" />
+</svg>

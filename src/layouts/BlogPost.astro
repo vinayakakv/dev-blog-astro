@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content"
 import BaseHead from "../components/BaseHead.astro"
+import Link from "../components/Link.astro"
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
 import FormattedDate from "../components/FormattedDate.astro"
@@ -34,7 +35,7 @@ const { title, description, date, tldr } = Astro.props
         <h2>{description}</h2>
         <div class="subtitle">
           <FormattedDate date={date} />
-          <a href="#tldr" id="#top">TL;DR</a>
+          <a href="#tldr" id="top">TL;DR</a>
         </div>
 
         <hr />
@@ -42,7 +43,7 @@ const { title, description, date, tldr } = Astro.props
       <slot />
       <section id="tldr">
         <h2>TL;DR</h2>
-        <Markdown content={tldr} />
+        <Markdown content={tldr} components={{ a: Link }} />
         <a href="#top">Back to Top</a>
       </section>
     </article>

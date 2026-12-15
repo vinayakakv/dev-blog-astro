@@ -1,0 +1,15 @@
+---
+title: Conversational search
+category: True Fit · AI & search
+summary: Helping shoppers describe what they want in their own words.
+image: ./images/search.svg
+order: 10
+featured: true
+draft: false
+---
+
+I built an embeddable chat experience for product discovery. GPT-4o interprets the conversation, and CLIP embeddings let us compare a description with catalog images. We store and search the vectors in ClickHouse.
+
+A product can be a strong visual match and a poor fit for a shopper’s preferences. I used rank fusion to combine results from different signals without assuming their raw scores were comparable.
+
+[Building a Search Engine](/blog/hybrid-serch/)

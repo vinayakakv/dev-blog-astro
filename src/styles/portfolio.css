@@ -1,0 +1,469 @@
+:root {
+  --paper: #141b18;
+  --ink: #f2f1e8;
+  --green: #a1d6b8;
+  --muted: #bec9be;
+  --line: #35453d;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+:root.home {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.home) {
+    --paper: #faf9f4;
+    --ink: #202620;
+    --green: #225843;
+    --muted: #525d55;
+    --line: #d5d9cf;
+  }
+}
+html body {
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+body .mast,
+body main.portfolio,
+body > article,
+body footer.contact {
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+}
+body .mast,
+body main.portfolio,
+body footer.contact {
+  font: 1.05rem/1.6 var(--sans);
+}
+.mast,
+.mast nav,
+.brand,
+.contact nav,
+.heading,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.mast,
+.heading {
+  justify-content: space-between;
+}
+.mast {
+  padding: 1.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.mast .brand {
+  font:
+    bold 1.5rem et-book,
+    serif;
+  gap: 0.55rem;
+}
+.mast .brand img {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.brand img,
+.employer img[src="/vinayaka.svg"] {
+  border-radius: 50%;
+}
+
+.portfolio em,
+.portfolio .heading a,
+.actions a,
+.contact > a {
+  color: var(--green);
+}
+.mast a,
+.portfolio a,
+.contact a {
+  text-decoration: none;
+}
+body :is(.mast, .portfolio, .contact) a:is(:hover, [aria-current]),
+.portfolio :is(.hero, .story) p a {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.portfolio h1,
+.portfolio h2,
+.portfolio h3,
+.contact h2 {
+  font:
+    400 clamp(3rem, 6vw, 5.7rem) / 1.02 et-book,
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.portfolio h1 {
+  margin: 5rem 0 3rem;
+}
+.portfolio h2,
+.contact h2 {
+  font-size: clamp(2.35rem, 4vw, 3.3rem);
+}
+.portfolio h3 {
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  margin: 0.45rem 0;
+}
+.portfolio p {
+  font: 1.1rem/1.6 var(--sans);
+  color: var(--muted);
+  margin: 0.4rem 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 4.4rem 0 5rem;
+}
+.hero h1 {
+  margin: 0;
+}
+.hero h1 em {
+  font-size: min(5.1vw, 4.35rem);
+}
+.hero p {
+  font-size: 1.23rem;
+  max-width: 46ch;
+  text-wrap: pretty;
+  margin: 1.75rem 0 2rem;
+}
+@media (min-width: 761px) {
+  .hero p {
+    margin-right: 2rem;
+  }
+}
+.portfolio .employer h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.4rem 0 0.6rem;
+}
+.employer img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 8px;
+}
+.employer li {
+  font: 1.04rem/1.6 var(--sans);
+  margin-bottom: 0.7rem;
+}
+.portfolio .employer summary {
+  grid-template-columns: 15rem 1fr auto;
+}
+.portfolio .employer ul {
+  padding: 0 0 0 1.2rem;
+  color: var(--muted);
+  max-width: 72ch;
+  margin-left: 15.8rem;
+}
+@media (max-width: 900px) {
+  .portfolio .employer ul {
+    margin-left: 0;
+  }
+  .portfolio .employer summary {
+    grid-template-columns: 1fr auto;
+  }
+  .portfolio .employer summary small {
+    grid-column: 1/-1;
+  }
+}
+.actions a.button {
+  background: var(--green);
+  color: var(--paper);
+  padding: 0.78rem 1.35rem;
+  border-radius: 6px;
+  word-spacing: 0.15rem;
+}
+.block {
+  margin-bottom: 6rem;
+  scroll-margin: 1rem;
+}
+.heading {
+  margin-bottom: 2rem;
+  gap: 0.6rem;
+}
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 2rem;
+}
+.art {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s;
+}
+.work .art img {
+  aspect-ratio: 500 / 260;
+  object-fit: cover;
+}
+.work a:hover .art img {
+  transform: scale(1.045);
+}
+.work a:hover {
+  text-decoration: none !important;
+}
+.work h3 span {
+  float: right;
+  font: 1.3rem var(--sans);
+}
+.portfolio small {
+  font:
+    0.82rem "JetBrains Mono Variable",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+.writing a,
+.portfolio summary {
+  display: grid;
+  grid-template-columns: 12rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.3rem 0;
+  cursor: pointer;
+}
+.writing a + a,
+.employer details + details > summary {
+  border-top: 1px solid var(--line);
+}
+.portfolio summary::-webkit-details-marker {
+  display: none;
+}
+.portfolio summary:after {
+  content: "+";
+}
+.portfolio details[open] summary:after {
+  content: "−";
+}
+.portfolio details p {
+  padding: 1rem 0;
+}
+.writing span,
+.portfolio summary span {
+  font:
+    1.65rem et-book,
+    Georgia,
+    serif;
+}
+html {
+  container-type: inline-size;
+  background-color: var(--paper);
+}
+.outdoors > div {
+  width: 87.5%;
+  max-width: 1120px;
+  margin: auto;
+}
+.outdoors h2 img {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+}
+.outdoors {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: calc(50% - 50cqw);
+  --fade: clamp(5rem, 9vw, 10rem);
+  padding-block: calc(var(--fade) + 1.5rem);
+  color: white;
+  background: #172c21;
+}
+.outdoors > img,
+.outdoors:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 95% center;
+  z-index: -2;
+}
+.outdoors:before {
+  content: "";
+  background: linear-gradient(90deg, #071812ed, #07181299 43%, transparent);
+  z-index: -1;
+}
+.outdoors::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--paper),
+    transparent var(--fade),
+    transparent calc(100% - var(--fade)),
+    var(--paper)
+  );
+}
+.outdoors p,
+.outdoors small {
+  color: white;
+}
+.outdoors p {
+  max-width: 35ch;
+  margin: 1rem 0 2rem;
+}
+.outdoors h2 {
+  margin-top: 1.2rem;
+}
+@supports (view-timeline-name: --mountains) {
+  @media (prefers-reduced-motion: no-preference) {
+    .outdoors {
+      view-timeline-name: --mountains;
+    }
+    .outdoors > img {
+      height: 150%;
+      animation: drift linear both;
+      animation-timeline: --mountains;
+    }
+    @keyframes drift {
+      from {
+        transform: translateY(var(--drift-start, -33.333%));
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+.story {
+  max-width: 730px;
+  margin: 4rem auto;
+}
+.story h1 {
+  margin: 2rem 0;
+}
+.story p {
+  font:
+    1.55rem/1.5 et-book,
+    Georgia,
+    serif;
+  color: inherit;
+  margin: 1.5rem 0;
+}
+body footer.contact {
+  border-top: 1px solid var(--line);
+  margin-top: 5rem;
+  padding: 3rem 0;
+}
+.contact h2 {
+  margin-bottom: 1rem;
+}
+.contact nav {
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.contact small {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .mast {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.2rem 0;
+  }
+  .mast nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .hero,
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 4rem 0 3rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 10.8vw;
+  }
+  .hero h1 em {
+    font-size: 9.8vw;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+  .hero .actions {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hero .actions a.button {
+    padding-inline: 1rem;
+    word-spacing: normal;
+  }
+  .mast nav {
+    font-size: clamp(0.78rem, 3.5vw, 1rem);
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .portfolio h2 {
+    font-size: 2.05rem;
+  }
+  .heading a {
+    font-size: 0.93rem;
+  }
+  .block {
+    margin-bottom: 3.5rem;
+  }
+  .writing a,
+  .portfolio summary {
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem;
+  }
+  .writing small,
+  .portfolio summary small {
+    grid-column: 1/-1;
+  }
+  .outdoors {
+    --photo-height: clamp(360px, 110vw, 520px);
+    --drift-start: 8%;
+    padding-bottom: calc(var(--photo-height) * 0.72);
+  }
+  .outdoors > img {
+    top: auto;
+    height: var(--photo-height);
+    mask-image: linear-gradient(transparent, black 45%);
+  }
+  .outdoors:before {
+    background: linear-gradient(#07181296, transparent 70%);
+  }
+  .contact nav {
+    gap: 1rem;
+  }
+  .contact small {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .work a:hover .art img {
+    transform: none;
+  }
+}
+.portfolio .employer .role-location {
+  padding: 1rem 0 0;
+  font-size: 0.95rem;
+}
+@media (min-width: 901px) {
+  .portfolio .employer .role-location {
+    margin-left: 15.8rem;
+  }
+}

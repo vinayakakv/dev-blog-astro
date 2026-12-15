@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content"
+import Art from "./Art.astro"
+interface Props {
+  projects: CollectionEntry<"projects">[]
+}
+const { projects } = Astro.props
+---
+
+<div class="work">
+  {
+    projects.map(({ id, data: p }) => (
+      <a href={"/projects/" + id + "/"}>
+        <>
+          {p.image && <Art image={p.image} alt={p.imageAlt} />}
+          <small>{p.category}</small>
+          <h3>
+            {p.title} <span>↗</span>
+          </h3>
+          <p>{p.summary}</p>
+        </>
+      </a>
+    ))
+  }
+</div>

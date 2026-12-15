@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" font-family="Arial, sans-serif" viewBox="0 0 500 260" fill="none" stroke="#53598a">
+  <rect width="500" height="260" stroke="none" fill="#e1e3f7" />
+  <path d="M0 0 C220 0 140 130 250 130 S340 256 500 256" opacity=".6" />
+  <path d="M0 16 C220 16 140 130 250 130 S340 240 500 240" opacity=".6" />
+  <path d="M0 32 C220 32 140 130 250 130 S340 224 500 224" opacity=".6" />
+  <path d="M0 48 C220 48 140 130 250 130 S340 208 500 208" opacity=".6" />
+  <path d="M0 64 C220 64 140 130 250 130 S340 192 500 192" opacity=".6" />
+  <path d="M0 80 C220 80 140 130 250 130 S340 176 500 176" opacity=".6" />
+  <path d="M0 96 C220 96 140 130 250 130 S340 160 500 160" opacity=".6" />
+  <path d="M0 112 C220 112 140 130 250 130 S340 144 500 144" opacity=".6" />
+  <path d="M0 128 C220 128 140 130 250 130 S340 128 500 128" opacity=".6" />
+  <path d="M0 144 C220 144 140 130 250 130 S340 112 500 112" opacity=".6" />
+  <path d="M0 160 C220 160 140 130 250 130 S340 96 500 96" opacity=".6" />
+  <path d="M0 176 C220 176 140 130 250 130 S340 80 500 80" opacity=".6" />
+  <path d="M0 192 C220 192 140 130 250 130 S340 64 500 64" opacity=".6" />
+  <path d="M0 208 C220 208 140 130 250 130 S340 48 500 48" opacity=".6" />
+  <path d="M0 224 C220 224 140 130 250 130 S340 32 500 32" opacity=".6" />
+  <path d="M0 240 C220 240 140 130 250 130 S340 16 500 16" opacity=".6" />
+  <path d="M0 256 C220 256 140 130 250 130 S340 0 500 0" opacity=".6" />
+  <rect x="206" y="86" width="88" height="88" rx="20" fill="#53598a" />
+  <path stroke="white" stroke-width="4" d="M228 130h44m-15-15 15 15-15 15" />
+</svg>

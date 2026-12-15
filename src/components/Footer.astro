@@ -1,38 +1,15 @@
 ---
-const today = new Date()
+import Link from "./Link.astro"
 ---
 
-<style>
-  footer {
-    margin-top: 3rem;
-    margin-bottom: 2rem;
-  }
-  .social-links {
-    display: flex;
-    gap: 2rem;
-    margin-top: 0.5rem;
-  }
-</style>
-
-<footer>
-  <span
-    >&copy; 2022 - {today.getFullYear()} Vinayaka K V. All rights reserved.</span
-  >
-  <div class="social-links">
-    <a href="https://linkedin.com/in/vinayakakv" target="_blank">
-      <span>LinkedIn</span>
-    </a>
-    <a href="https://github.com/vinayakakv" target="_blank">
-      <span>Github</span>
-    </a>
-    <a href="mailto:me.vinayakakv@gmail.com" target="_blank">
-      <span>Mail</span>
-    </a>
-    <a
-      href="https://github.com/vinayakakv/resume/releases/latest/download/resume.pdf"
-      target="_blank"
+<footer class="contact" id="contact">
+  <h2>Let’s get in touch.</h2>
+  <a href="mailto:me.vinayakakv@gmail.com">me.vinayakakv@gmail.com ↗</a>
+  <nav>
+    <Link href="https://github.com/vinayakakv">GitHub ↗</Link><Link
+      href="https://linkedin.com/in/vinayakakv">LinkedIn ↗</Link
+    ><a href="/rss.xml">RSS</a><small
+      >© {new Date().getFullYear()} Vinayaka K V</small
     >
-      <span>Résumé</span>
-    </a>
-  </div>
+  </nav>
 </footer>

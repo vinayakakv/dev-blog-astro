@@ -1,0 +1,20 @@
+---
+import { mountain } from "../portfolio"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Top Mountain</title>
+    <link rel="canonical" href={mountain} />
+    <script is:inline define:vars={{ mountain }}>
+      location.replace(mountain + location.search + location.hash)
+    </script>
+  </head>
+  <body
+    ><a href={mountain} target="_blank" rel="noopener noreferrer"
+      >Open Top Mountain ↗</a
+    ></body
+  >
+</html>
