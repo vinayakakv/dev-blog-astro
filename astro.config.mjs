@@ -1,4 +1,5 @@
 // @ts-check
+import { site, linkAttributes } from "./src/links.mjs"
 import { defineConfig } from "astro/config"
 import mdx from "@astrojs/mdx"
 import sitemap from "@astrojs/sitemap"
@@ -31,19 +32,18 @@ function blogSections() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://vinayakakv.com",
+  site,
   integrations: [mdx(), sitemap()],
   markdown: {
     remarkPlugins: [blogSections, remarkMath],
     rehypePlugins: [
       rehypeKatex,
-      // https://peoray.dev/blog/astro-open-link-new-tab
       [
         inspectUrls,
         {
           selectors: ["a[href]"],
           inspectEach(url) {
-            url.node.properties.target = "_blank"
+            Object.assign(url.node.properties, linkAttributes(url.url))
           },
         },
       ],

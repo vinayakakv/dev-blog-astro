@@ -82,7 +82,7 @@ body footer.contact {
   text-decoration: none;
 }
 body :is(.mast, .portfolio, .contact) a:is(:hover, [aria-current]),
-.portfolio .story p a {
+.portfolio :is(.hero, .story) p a {
   text-decoration: underline;
   text-underline-offset: 0.28em;
 }
@@ -129,7 +129,13 @@ body :is(.mast, .portfolio, .contact) a:is(:hover, [aria-current]),
 .hero p {
   font-size: 1.23rem;
   max-width: 46ch;
+  text-wrap: pretty;
   margin: 1.75rem 0 2rem;
+}
+@media (min-width: 761px) {
+  .hero p {
+    margin-right: 2rem;
+  }
 }
 .portfolio .employer h3 {
   display: flex;

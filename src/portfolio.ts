@@ -2,7 +2,7 @@ export const intro = {
   greeting: "Hi, I’m Vinayaka.",
   headline: "I build products end to end",
   summary:
-    "I’m a Senior Staff Software Engineer at True Fit. I build shopping assistants, personalization systems and tools that help retailers bring them to their stores.",
+    "I’m a Senior Staff Software Engineer at True Fit. I build shopping assistants, personalization systems and recommendation engines that help retailers provide a seamless shopping experience.",
   outdoors:
     "I am rooted in the Western Ghats of India. I write about mountains, forest ecology and travel.",
 }

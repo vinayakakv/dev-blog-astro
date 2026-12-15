@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro"
+import Intro from "../components/Intro.astro"
 import Terrain from "../components/Terrain.astro"
 import Writing from "../components/Writing.astro"
 import Outdoors from "../components/Outdoors.astro"
@@ -10,7 +11,7 @@ import { intro, experience } from "../portfolio"
   <div class="hero">
     <div>
       <h1>{intro.greeting}<br /><em>{intro.headline}</em></h1>
-      <p>{intro.summary}</p>
+      <Intro />
       <div class="actions">
         <a class="button" href="#experience">View experience ↓</a>
         <a href="#contact">Get in touch ↗</a>

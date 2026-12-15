@@ -1,0 +1,6 @@
+---
+import { linkAttributes } from "../links.mjs"
+const { href, ...props } = Astro.props
+---
+
+<a href={href} {...props} {...linkAttributes(href)}><slot /></a>
