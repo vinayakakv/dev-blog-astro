@@ -18,6 +18,10 @@ in its own directory, then run `PUBLIC_TOP_MOUNTAIN_URL=http://localhost:5173/ b
 
 ## Editing projects
 
+Projects are temporarily unpublished. Rename `src/pages/_projects/` to
+`src/pages/projects/` to restore the routes. Restore the Work navigation link
+and the featured cards separately when ready.
+
 Create one MDX file per project in `src/content/projects/`. The filename sets
 the URL, so `search.mdx` appears at `/projects/search/`. Start with frontmatter
 like this and write the rest of the page in Markdown or MDX.

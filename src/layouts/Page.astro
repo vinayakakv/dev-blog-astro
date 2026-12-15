@@ -7,7 +7,7 @@ const { title, description = intro.summary } = Astro.props
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ home: Astro.url.pathname === "/" }}>
   <head
     ><BaseHead
       title={title + " — Vinayaka K V"}

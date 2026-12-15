@@ -1,15 +1,10 @@
----
-import { resume } from "../portfolio"
----
-
 <header class="mast">
   <a href="/" class="brand"
-    ><img src="/vinayaka.png" alt="" width="36" height="36" />Vinayaka K V</a
+    ><img src="/vinayaka.svg" alt="" width="36" height="36" />Vinayaka K V</a
   >
   <nav>
     {
       [
-        ["Work", "/projects/"],
         ["Experience", "/#experience"],
         ["Writing", "/blog/"],
         ["About", "/about/"],
@@ -23,6 +18,6 @@ import { resume } from "../portfolio"
           {label}
         </a>
       ))
-    }<a href={resume}>Résumé ↗</a>
+    }
   </nav>
 </header>

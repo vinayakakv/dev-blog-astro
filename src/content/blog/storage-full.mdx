@@ -37,7 +37,7 @@ One night, in the middle of sweet REM sleep, we were paged because one of our pr
 
 ScyllaDB supports passing a list of node IPs as contact points to establish the initial connection. Once connected, the client becomes cluster-aware — meaning that even if the initial node used for the connection goes down, the connection remains unaffected.
 
-On that fateful day, one node went down, and a service using that node's IP as its contact point was restarted. As a result, the service was unable to connect to the cluster and became unhealthy. Unfortunately, our [`deploylib`](/blog/you-have-built-kubernetes-sir) did not catch this issue and allowed traffic to flow to these unhealthy service instances.
+On that fateful day, one node went down, and a service using that node's IP as its contact point was restarted. As a result, the service was unable to connect to the cluster and became unhealthy. Unfortunately, our [`deploylib`](/blog/dear-sir-you-have-built-kubernetes/) did not catch this issue and allowed traffic to flow to these unhealthy service instances.
 
 The first thing we did was update the contact point to another node's address and restart the affected service to restore its health. Even though one node was down, the cluster remained healthy — thanks to replication! Afterward, we began investigating the root cause.
 
